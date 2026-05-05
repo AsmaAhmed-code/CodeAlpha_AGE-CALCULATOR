@@ -1,0 +1,264 @@
+body {
+    background-image: linear-gradient(to top left, #e6edff, #ebf2ff, #e7eeff);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
+}
+/*..The paren class work on the styling of compelet card to show result.....*/
+.parent {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 13px;
+    margin: 7rem 27rem;
+    border: 1px solid rgba(0, 0, 0, 0);
+    box-shadow: 5px 5px 5px 5px black;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    gap: 3px;
+    animation: slideshow 0.5s ease-out;
+}
+
+.parent>h1 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 0px;
+}
+
+.parent>h3 {
+    color: grey;
+    font-weight: 500;
+}
+/*.......Input boxes background class...............*/
+.inputparent {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    border-radius: 30px;
+}
+
+.inputparent select {
+    padding: 10px 20px;
+    border-radius: 7px;
+    margin-top: 8px;
+    border: 1px solid rgb(173, 173, 173)
+}
+
+.inputparent label {
+    color: rgb(105, 105, 105);
+    font-weight: bold;
+}
+/*Error message class when any box is empty*/
+#erroshow {
+    display: none;
+    color: #c31b1d;
+    padding: 10px 15px;
+    align-content: left;
+    border: 1px solid maroon;
+    border-radius: 5px;
+    margin-bottom: 1px;
+    background-color: rgba(196, 36, 36, 0.26);
+    font-weight: bold;
+}
+/*...........Buttons parent div class.....*/
+.buttonsDiv {
+    display: flex;
+    justify-content: space-around;
+    justify-items: center;
+    margin-top: 20px;
+}
+/*...........Calcuate Age button class.....*/
+.ageCalculate {
+    border-radius: 3px;
+    background: blue;
+    color: white;
+    text-align: center;
+    width: 49%;
+    padding: 7px;
+    color: white;
+    font-size: medium;
+    border: 1px solid blue;
+    border-radius: 7px;
+    font-weight: bold;
+}
+/*...........Reset button class.....*/
+.btnreset {
+    font-size: medium;
+    border-radius: 3px;
+    background: white;
+    color: rgb(105, 105, 105);
+    text-align: center;
+    width: 49%;
+    padding: 7px;
+    color: rgb(66, 66, 66);
+    font-size: medium;
+    border: 1px solid rgb(189, 189, 189);
+    border-radius: 7px;
+    font-weight: bold;
+}
+/*..This the hidden divstyling that show when repesent result..................*/
+.resultBox {
+    display: none;
+    margin: 19px 0px;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+    border: 3px solid #d1d9e4;
+    border-radius: 13px;
+    background-color: #eff6ff;
+    animation: slideUpFade 1s ease-out;
+}
+.result {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+.resultData {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(255, 255, 255);
+    padding: 20px 30px;
+    gap: 0px;
+    border-radius: 13px;
+    justify-content: center;
+
+}
+.resultData>h1 {
+    margin: 0px;
+    padding: 0px;
+    color: blue;
+    text-align: center;
+}
+.resultData>p {
+    margin: 0px;
+    padding: 0px;
+    color: grey;
+    text-align: center;
+}
+/*.............................................................*/
+/*......................PesudoClasses........................*/
+/* Button & Interaction Effects */
+.btnreset:hover {
+    background-color: whitesmoke;
+}
+.ageCalculate:hover {
+    background-color: darkblue;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.ageCalculate:active,
+.btnreset:active {
+    transform: translateY(0);
+}
+
+.resultData:hover {
+    border: 1px solid blue;
+    transition: all 0.3s ease;
+}
+/* Input Focus Effect */
+.inputparent select:focus {
+    outline: none;
+    border-color: blue;
+    box-shadow: 0 0 5px rgba(0, 0, 255, 0.2);
+}
+/*...........................Animations...................*/
+/* Smooth Fade-In Animation for the Result Box */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideshow {
+    0% {
+        opacity: 0;
+        
+    }
+
+    25% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+/*....................................................*/
+/*....................Resposiveness.................................
+................Media Queries.............................................*/
+/* Tablet / Laptop Breakpoint */
+@media screen and (max-width: 1024px) {
+    .parent {
+        margin: 5rem 10rem;
+        /* Reducing the heavy side margins */
+    }
+}
+/* Smartphone / Phablet Breakpoint */
+@media screen and (max-width: 768px) {
+    .parent {
+        margin: 3rem 2rem;
+        padding: 1.5rem;
+    }
+
+    .inputparent {
+        justify-content: space-between;
+    }
+
+    .inputparent select {
+        padding: 10px 10px;
+        /* Slimmer padding for mobile */
+    }
+}
+   /* Small Smartphone Breakpoint */
+
+@media screen and (max-width: 550px) {
+    .parent {
+        margin: 1rem;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        /* Lighter shadow for mobile */
+    }
+
+    .inputparent {
+        flex-direction: column;
+        /* Stack Date/Month/Year vertically */
+        gap: 10px;
+    }
+
+    .inputparent div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .buttonsDiv {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ageCalculate,
+    .btnreset {
+        width: 100%;
+        /* Full width buttons for easier tapping */
+    }
+
+    .result {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .resultData {
+        width: 80%;
+        padding: 15px;
+    }
+}
